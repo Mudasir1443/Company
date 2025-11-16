@@ -1,0 +1,127 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="Companyproject.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Admin Dashboard</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+<link rel="stylesheet" href="<%=ResolveUrl("~/css/master.css") %>"/>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2>Admin Panel</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="index.aspx" class="menu-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+                <div class="menu-item" id="token-menu">
+                    <i class="fas fa-key"></i>
+                    <span>Token</span>
+                    <i class="fas fa-chevron-right toggle-arrow"></i>
+                </div>
+                <div class="submenu" id="token-submenu">
+                    <a href="addtoken.aspx" class="submenu-item">Add Token</a>
+                    <a href="tokenlists.aspx" class="submenu-item">Token List</a>
+                </div>
+                
+                <div class="menu-item" id="company-menu">
+                    <i class="fas fa-building"></i>
+                    <span>Company</span>
+                    <i class="fas fa-chevron-right toggle-arrow"></i>
+                </div>
+                <div class="submenu" id="company-submenu">
+                    <a href="addcompany.aspx" class="submenu-item">Add Company</a>
+                    <a href="comlanylist.aspx" class="submenu-item">Company List</a>
+                </div>
+                
+                <div class="menu-item" id="orders-menu">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                    <i class="fas fa-chevron-right toggle-arrow"></i>
+                </div>
+                <div class="submenu" id="orders-submenu">
+                    <a href="addorders.aspx" class="submenu-item">Add Orders</a>
+                    <a href="orderlist.aspx" class="submenu-item">Orders List</a>
+           <%--         <a href="#" class="submenu-item">Other List</a>--%>
+                </div>
+                
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                
+                <a href="#" class="menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Wrapper -->
+        <div class="main-wrapper" id="mainWrapper">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Header - Fixed at top -->
+                <div class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" type="button" id="menuToggle">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search dashboard...">
+                        </div>
+                    </div>
+                    
+                    <div class="user-info">
+                        <div class="user-details">
+                            <div class="user-name">John Doe</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                        <div class="user-image">JD</div>
+                    </div>
+                </div>
+                
+                <!-- Content Placeholder -->
+                <div class="content">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer" id="footer">
+            <div class="footer-content">
+                <div class="copyright">
+                    &copy; 2024 Admin Panel. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </form>
+    <script  src="<%=ResolveUrl("~/js/master.js") %>"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>
